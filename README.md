@@ -55,6 +55,23 @@ Table: `naira_rates` — 1 row per day (wide format). See `sql/schema.sql` for t
 | source | open.er-api.com |
 | fetched_at / transformed_at / loaded_at | Pipeline timestamps |
 
+## Cleaning Decisions
+
+1. **One row per day:** `rate_date` is UNIQUE. Re-running the pipeline for the same day does an UPSERT, it never creates duplicates.
+2. **Drop nulls:** Any day with a missing/null NGN rate is rejected in `validate.py` and never loaded.
+3. **Reject bad values:** Rates <= 0 are rejected — an exchange rate can never be 0 or negative.
+4. **Type casting:** All rates are cast to `NUMERIC(12,6)` so `1365.57` stays exact, not a float like `1365.569999`.
+5. **Derived columns, not raw:** `naira_per_dollar` is taken from the API, `dollar_per_naira` is calculated as `1 / naira_per_dollar`. We never store two conflicting sources for the same value.
+6. **Wide format:** One row per day with `ngn_rate`, `eur_rate`, `gbp_rate` as columns — easier to query for dashboards than one row per currency.
+7. **Audit columns:** Every row keeps `fetched_at`, `transformed_at`, `loaded_at`, and `source` so we can trace any bad row back to its run.
+
+## API Credit
+
+Data source: **ExchangeRate-API — https://open.er-api.com**
+
+Free endpoint used: `https://open.er-api.com/v6/latest/USD`
+Base currency: USD. Rates for NGN, EUR, GBP are taken from that one daily response.
+
 ## How to Run
 
 1. Clone the repo:
