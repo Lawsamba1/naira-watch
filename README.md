@@ -87,43 +87,46 @@ Base currency: USD. Rates for NGN, EUR, GBP are taken from that one daily respon
 
 ## How to Run
 a) Pipeline
-# 1. Make sure you're in the project folder
+### 1. Make sure you're in the project folder
 cd naira-watch
 
-# 2. Start Docker services
+### 2. Start Docker services
 docker compose up -d
 
-# 3. Create the table (only once)
+### 3. Create the table (only once)
 Get-Content sql/schema.sql | docker compose exec -T postgres psql -U postgres -d NairaWatch
 
-# 4. Run the pipeline - one by one
+### 4. Run the pipeline - one by one
 docker compose exec airflow python scripts/extract.py
+
 docker compose exec airflow python scripts/transform.py
+
 docker compose exec airflow python scripts/validate.py
+
 docker compose exec airflow python scripts/load.py
 
-# Check it out
+## Check it out
 docker compose exec postgres psql -U postgres -d NairaWatch -c "SELECT rate_date, naira_per_dollar FROM naira_rates ORDER BY rate_date DESC LIMIT 3;"
 
 b) Clone the repo:
 
 git clone https://github.com/Lawsamba1/naira-watch.git
+
 cd naira-watch
 
-3.git status
- How to add and commit to repo
+## How to add and commit to repo
 
-# 1. See what changed
+### 1. See what changed
 git status
 
-# 2. Add it - for just README:
+### 2. Add it - for just README:
 git add README.md
 
-# Or for everything:
+### Or for everything:
 git add .
 
-# 3. Commit it
+### 3. Commit it
 git commit -m "docs: update README"
 
-# 4. Push to GitHub
+### 4. Push to GitHub
 git push
