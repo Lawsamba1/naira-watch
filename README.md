@@ -85,6 +85,10 @@ Data source: **ExchangeRate-API — https://open.er-api.com**
 Free endpoint used: `https://open.er-api.com/v6/latest/USD`
 Base currency: USD. Rates for NGN, EUR, GBP are taken from that one daily response.
 
+## Docker Hub
+
+docker pull lawsamba/nairawatch:latest
+
 ## How to Run
 a) Pipeline
 ### 1. Make sure you're in the project folder

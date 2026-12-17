@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:15
+    image: lawsamba/nairawatch:latest
     container_name: NairaWatch_postgres
     environment:
       - POSTGRES_USER=postgres
